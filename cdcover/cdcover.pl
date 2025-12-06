@@ -3,10 +3,12 @@ use CGI qw/:standard/;
 use strict;
 use warnings;
 
+# use CGI::Carp qw(fatalsToBrowser);
+
 my $css=<<END;
 body {
 	margin: 36px;
-	font-family: Arial, sans-serif; 
+	font-family: Arial, sans-serif;
 	font-size:13.4px;
 }
 
@@ -34,31 +36,20 @@ $mon += 1;
 
 my $hostname = `hostname`;
 
-my %release_names = ('3.0r0' => 'Woody',
-					 '3.0r1' => 'Woody',
-					 '3.0r2' => 'Woody',
-					 '3.0r3' => 'Woody',
-					 '3.0r4' => 'Woody',
-					 '3.0r5' => 'Woody',
-					 '3.0r6' => 'Woody',
+my %release_names = ('3.0' => 'Woody',
 					 '3.1' => 'Sarge',
-					 '3.1r0' => 'Sarge',
-					 '3.1r0a' => 'Sarge',
-					 '3.1r1' => 'Sarge',
-					 '3.1r1a' => 'Sarge',
-					 '3.1r2' => 'Sarge',
-					 '3.1r3' => 'Sarge',
-					 '3.1r4' => 'Sarge',
-					 '3.1r5' => 'Sarge',
-					 '3.1r6' => 'Sarge',
-					 '3.1r7' => 'Sarge',
-					 '4.0' => 'Etch',
-					 '4.0r1' => 'Etch',
-					 '4.0r2' => 'Etch',
-					 '4.0r3' => 'Etch',
-					 '4.0r4' => 'Etch');
+					 '4' => 'Etch',
+					 '5' => 'Lenny',
+					 '6' => 'Squeeze',
+					 '7' => 'Wheezy',
+					 '8' => 'Jessie',
+					 '9' => 'Stretch',
+					 '10' => 'Buster',
+					 '11' => 'Bullseye',
+					 '12' => 'Bookworm',
+					 '13.2' => 'Trixie');
 
-my @arches = ('source', 'i386', 'alpha', 'm68k', 'sparc', 'powerpc', 'arm', 
+my @arches = ('source', 'i386', 'alpha', 'm68k', 'sparc', 'powerpc', 'arm',
 	'hurd-i386', 'mips', 'mipsel', 'sh', 'ia64', 'hppa', 's390', 'amd64', 'amd64/i386/powerpc', 'amd64/i386/powerpc/source');
 
 @arches = sort @arches;
@@ -69,16 +60,16 @@ my $ypos = 73.0;
 if (param('ok')) {
 	my $log;
 	open($log, ">> /var/log/apache2/debian.semistable.com/types.log");
-	print $log param('file_type'), "\t", 
+	print $log param('file_type'), "\t",
 			param('output_type'), "\t",
 			param('release'), "\t",
 			param('cd'), "\t",
 			param('printer_type'), "\t",
 			"$mday.$mon.$year", "\n";
 	close $log;
-	# check the parameters, if they are ok generate the result, otherwise 
+	# check the parameters, if they are ok generate the result, otherwise
 	# create error messages
-	 
+
 	# XXX check the date
 	# append errors like this: $error = li("testing");
 	unless ($error) {
@@ -99,7 +90,7 @@ if (param('ok')) {
 		# calculate position
 		if (param('label') eq 'Upper') {
 			$ypos = $ypos + 146;
-		}	
+		}
 		param('offset_x', ($xpos + param('offset_x')) / 10.0);
 		param('offset_y', ($ypos - param('offset_y')) / 10.0);
 		# create the result
@@ -196,15 +187,15 @@ if (param('ok')) {
 }
 
 print header(), start_html(-title=>'Debian Media Cover/Label Generator',
-                  -style=>{-code=>$css}), 
+                  -style=>{-code=>$css}),
 				  h1(
-				  img {src=>"openlogo-nd-50.png",  align=>"left"}, 
+				  img {src=>"openlogo-nd-50.png",  align=>"left"},
 				  "&nbsp;&nbsp;Debian Media Cover/Label Generator"),
 				  "<hr noshade><br clear=\"all\">",
 "This page will allow you to generate covers and labels for your Debian ".
 "media sets easily and with a common look. You just need to fill out the ".
 "fields below, if anything is missing, if you have problems or suggestions ".
-"don't hesitate to contact ".a({-href=>'mailto:robertle@semistable.com'}, 
+"don't hesitate to contact ".a({-href=>'mailto:robertle@semistable.com'},
 'Robert Lemmen &lt;robertle@semistable.com&gt;'). ".", p;
 
 print "Since I started with Debian's official open use logo, my artwork ".
@@ -212,7 +203,7 @@ print "Since I started with Debian's official open use logo, my artwork ".
   "copyright 2004 by Robert Lemmen. You may use, copy, modify and ".
   "redistribute it in accordance with the terms of the Debian Open Use Logo ".
   "License. (This essentially means you can use it freely, even for ".
-  "commercial purposes).", p;  
+  "commercial purposes).", p;
 
 print "If you need the code for this for whatever reason, it's ".a({href=>
   'cdcover.tar.gz'}, "here"), ". It's mainly ripped from cdlabelgen, and ".
@@ -228,12 +219,13 @@ if ($error) {
 print font({-color=>'red'}, 'There are problems with your input, please correct
 them and try again:'. ul($error)), p;
 }
-print startform("post", url(-relative=>1));
+print start_form(-method => 'POST', -action => url(-relative => 1));
+
 print table({-cellspacing=>"3", -cellpadding=>2},
 	Tr([
 		th({-colspan=>3, -align=>"left", -valign=>"top"}, "General options affecting the output:"),
 #		th({-bgcolor=>"#DDDDDD", -align=>"left", -valign=>"top"},"Paper Size:").
-#			td({-valign=>"top"}, popup_menu(-style=>'width: 100%', 
+#			td({-valign=>"top"}, popup_menu(-style=>'width: 100%',
 #							-name=>'paper_size',
 #							length=>"24",
 #						    -values=>['A4'],
@@ -256,7 +248,7 @@ print table({-cellspacing=>"3", -cellpadding=>2},
 		th({-bgcolor=>"#DDDDDD", align=>"left", -valign=>"top"},"Output Type:").
 			td({-valign=>"top"}, popup_menu(-style=>'width: 100%',
 							-name=>'output_type',
-						    -values=>['Normal CD Cover', 'Slim CD Cover', 
+						    -values=>['Normal CD Cover', 'Slim CD Cover',
 							'CD Envelope', 'DVD Inlay', 'DVD Cover', 'Slim DVD Cover', 'CD/DVD Label'],
 		                    -default=>'Normal CD Cover')).
 			td(""),
@@ -269,13 +261,13 @@ print table({-cellspacing=>"3", -cellpadding=>2},
 		th({-bgcolor=>"#DDDDDD", align=>"left", -valign=>"top"},"Release:").
 			td({-valign=>"top"}, popup_menu(-style=>'width: 100%',
 							-name=>'release',
-						    -values=>['3.0r6', '3.1r0a', '3.1r5', '3.1r6', '3.1r7', '4.0', '4.0r1', '4.0r2', '4.0r3', '4.0r4', 'testing', 'unstable'],
-		                    -default=>'4.0r4')),
+						    -values=>['3.0', '3.1', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13.2', 'testing', 'unstable'],
+		                    -default=>'9')),
 		th({-bgcolor=>"#DDDDDD", align=>"left", -valign=>"top"},"Testing Codename:").
 			td({-valign=>"top"}, popup_menu(-style=>'width: 100%',
 							-name=>'codename',
-						    -values=>['Sarge', 'Etch', 'Lenny'],
-		                    -default=>'Lenny')).
+						    -values=> ['Woody', 'Sarge', 'Etch', 'Lenny', 'Squeeze', 'Wheezy', 'Jessie', 'Stretch', 'Buster', 'Bullseye', 'Bookworm', 'Trixie']
+		                    -default=>'Stretch')).
 			td({-valign=>"top"}, "This is only used if you selected \"testing\" above"),
 		th({-bgcolor=>"#DDDDDD", align=>"left", -valign=>"top"},"Set Type:").
 			td({-valign=>"top"}, popup_menu(-style=>'width: 100%',
@@ -291,7 +283,7 @@ print table({-cellspacing=>"3", -cellpadding=>2},
 			td({-valign=>"top"}, popup_menu(-style=>'width: 100%',
 							-name=>'arch',
 						    -values=>[@arches],
-		                    -default=>'i386')),
+		                    -default=>'amd64')),
 		th({-bgcolor=>"#DDDDDD", align=>"left", -valign=>"top"},"CD:").
 			td({-valign=>"top"}, textfield(-style=>'width: 100%',
 							-name=>'cd',
@@ -302,7 +294,7 @@ print table({-cellspacing=>"3", -cellpadding=>2},
 		th({-bgcolor=>"#DDDDDD", align=>"left", -valign=>"top", -nowrap=>"yes"},"Date (YYYY-MM-DD):").
 			td({-valign=>"top", -nowrap=>"yes"}, popup_menu(
 							-name=>'year',
-						    -values=>[(2003..2008)],
+						    -values=>[(2002..2025)],
 		                    -default=>"$year")." - ".
 			popup_menu(
 							-name=>'month',
@@ -317,13 +309,13 @@ print table({-cellspacing=>"3", -cellpadding=>2},
 		th({-colspan=>3, align=>"left", -valign=>"top"}, "Label-specific ".
 		"options:"),
 		th({-bgcolor=>"#DDDDDD", align=>"left", -valign=>"top"},"Label:").
-			td({-valign=>"top", -nowrap=>"yes"}, 
+			td({-valign=>"top", -nowrap=>"yes"},
 				popup_menu(-style=>'width: 100%',
 							-name=>'label',
 						    -values=>['Upper', 'Lower'],
 		                    -default=>'Upper')),
 		th({-bgcolor=>"#DDDDDD", align=>"left", -valign=>"top"},"Center marks:").
-			td({-valign=>"top", -nowrap=>"yes"}, 
+			td({-valign=>"top", -nowrap=>"yes"},
 				popup_menu(-style=>'width: 100%',
 							-name=>'draw_cross',
 						    -values=>['Yes', 'No'],
@@ -342,5 +334,5 @@ print table({-cellspacing=>"3", -cellpadding=>2},
 				        -value=>'Ok')]).
 		td({-valign=>"top"}, "Don't forget to give me some <a href=\"mailto:robertle\@semistable.com\">feedback</a> on how to improve this service, especially if you are using the labels!"),
 	]));
-print endform;
+print end_form;
 print end_html;
