@@ -6,7 +6,7 @@
 | (_| |  __/ |_) | | (_| | | | |    | (_| (_| | (_| (_) \ V /  __/ |   
  \__,_|\___|_.__/|_|\__,_|_| |_|     \___\__,_|\___\___/ \_/ \___|_|   
                                                                        
-                            D 0 c k 3 r 1 z 3 d
+                         D 0 c k 3 r 1 z 3 d
 ```
 # debian-cdcover
 This project is a Dockerized version of the classic Debian CD/DVD cover and label generator.
