@@ -1,0 +1,6 @@
+services:
+  cdcover:
+    build: .
+    container_name: cdcover
+    ports:
+      - "8080:80"

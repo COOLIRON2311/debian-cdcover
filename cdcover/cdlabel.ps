@@ -1,0 +1,144 @@
+%!PS-Adobe-3.0
+%%Pages: 1
+%%EndComments
+%%DocumentNeededResources: font Helvetica Helvetica-Bold
+%%+ font Helvetica-BoldOblique Helvetica-Oblique
+%%BeginProlog
+
+/cm {28.8 mul} def
+/centerx TOKEN_CENTERX cm def
+/centery TOKEN_CENTERY cm def
+
+/drawcircles false def
+/drawcross TOKEN_DRAW_CROSS def
+
+/innerradius 2.3 cm def
+/outerradius 5.85 cm def
+
+/debianlogo {
+%%BeginDocument: cover
+TOKEN_TRAY_CARD_EPS
+%%EndDocument
+
+} def
+
+/centercross {
+drawcross {
+newpath
+0.1 setlinewidth
+centerx centery moveto
+1 cm 0 rlineto
+1 cm neg 0 rmoveto
+0 1 cm rlineto
+0 1 cm neg rmoveto
+1 cm neg 0 rlineto
+1 cm 0 rmoveto
+0 1 cm neg rlineto
+0 1 cm rmoveto
+stroke
+} if
+} def
+
+/circles {
+0.05 setlinewidth
+drawcircles {
+centerx centery innerradius 0 360 arc stroke
+centerx centery outerradius 0 360 arc stroke
+} if
+} def
+
+centercross
+circles
+
+/outsidecircletext {
+circletextdict begin
+/radius exch def
+/centerangle exch def
+/ptsize exch def
+/str exch def
+/xradius radius ptsize 4 div add def
+gsave
+centerangle str findhalfangle add rotate
+str {
+/charcode exch def
+( ) dup 0 charcode put outsideplacechar
+} forall
+grestore
+end
+} def
+
+/circletextdict 16 dict def
+circletextdict begin
+
+/findhalfangle {
+stringwidth pop 2 div
+2 xradius mul pi mul div 360 mul
+} def
+
+/outsideplacechar {
+/char exch def
+/halfangle char  findhalfangle def
+gsave
+halfangle neg rotate
+radius 0 translate
+-90 rotate
+char stringwidth pop 2 div neg 0 moveto
+char show
+grestore
+halfangle 2 mul neg rotate
+} def
+
+/pi 3.1415923 def
+end
+
+
+/centertext {
+dup stringwidth pop neg 2 div 0 rmoveto
+show
+} def
+
+/puttext {
+/text exch def
+/width exch def
+gsave
+width text stringwidth pop lt {
+width text stringwidth pop div dup scale
+} if
+text centertext
+grestore
+} def
+
+%%EndProlog 
+%%Page: CD_DVD_Label 1
+
+/Helvetica-Bold findfont 18 scalefont setfont
+newpath
+centerx centery 3.6 cm add moveto
+220 (TOKEN_BAN_STRING) puttext
+centerx centery 2.9 cm add moveto
+220 (TOKEN_SUBBAN_STRING) puttext
+/Helvetica findfont 16 scalefont setfont
+centerx centery 3.6 cm sub moveto
+(TOKEN_CD_IN_SET) centertext
+centerx centery 4.5 cm sub moveto
+(TOKEN_DATE) centertext
+
+%gsave
+%centerx centery translate
+%/Helvetica findfont 6 scalefont setfont
+% (For more information about this disk, the operating system and software \
+% on it and Debian in general please visit http://www.debian.org )
+%6 90 innerradius .1 cm add outsidecircletext
+%1 setlinewidth
+%grestore
+
+gsave
+centerx centery translate
+-80 -240 translate
+.6 .6 scale
+debianlogo
+grestore
+
+showpage
+
+%%EOF
